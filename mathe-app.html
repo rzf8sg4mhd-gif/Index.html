@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuchsi lernt Mathe 🦊</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF6B35;
+  --orange-light: #FF8C5A;
+  --yellow: #FFD23F;
+  --yellow-light: #FFE47A;
+  --green: #06D6A0;
+  --green-dark: #04A87E;
+  --blue: #3A86FF;
+  --blue-light: #6FA3FF;
+  --purple: #9B5DE5;
+  --pink: #F15BB5;
+  --red: #EF476F;
+  --bg: #FFF9F0;
+  --card: #FFFFFF;
+  --text: #2D2D2D;
+  --text-light: #7A7A8C;
+  --shadow: 0 4px 20px rgba(0,0,0,0.10);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,0.16);
+  --radius: 24px;
+  --radius-sm: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND DECORATION ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -120px; right: -120px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #FFE47A55 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #B5EAFF55 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; position: relative; z-index: 1; }
+.screen.active { display: block; }
+
+/* ── TOP BAR ── */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px 10px;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  position: sticky; top: 0; z-index: 100;
+  flex-wrap: wrap; gap: 8px;
+}
+.topbar-brand { display: flex; align-items: center; gap: 8px; font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; color: var(--orange); }
+.topbar-brand .fox { font-size: 1.6rem; }
+.topbar-stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.stat-pill {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--bg); border-radius: 50px;
+  padding: 5px 12px; font-weight: 700; font-size: 0.9rem;
+}
+.stat-pill .icon { font-size: 1.1rem; }
+#backBtn {
+  background: none; border: 2px solid #eee; border-radius: 50px;
+  padding: 5px 14px; font-family: 'Nunito', sans-serif; font-size: 0.9rem;
+  font-weight: 700; cursor: pointer; color: var(--text-light);
+  transition: all 0.2s; display: none;
+}
+#backBtn:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ── HOME SCREEN ── */
+#homeScreen { padding: 20px; max-width: 700px; margin: 0 auto; }
+
+.home-hero {
+  text-align: center; padding: 30px 20px 20px;
+}
+.mascot-big {
+  font-size: 5rem; line-height: 1;
+  animation: bounce 2s ease-in-out infinite;
+  display: inline-block;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.home-hero h1 { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; color: var(--orange); margin-top: 10px; }
+.home-hero p { color: var(--text-light); font-size: 1rem; margin-top: 6px; }
+
+/* Missions */
+.missions-card {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 100%);
+  border-radius: var(--radius); padding: 18px 20px; margin: 0 0 18px;
+  color: white; position: relative; overflow: hidden;
+}
+.missions-card::after {
+  content: '⭐'; position: absolute; right: 20px; bottom: -10px;
+  font-size: 4rem; opacity: 0.2;
+}
+.missions-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; }
+.mission-item {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.2); border-radius: 12px;
+  padding: 8px 12px; margin-bottom: 7px; font-size: 0.88rem; font-weight: 600;
+}
+.mission-item.done { opacity: 0.6; }
+.mission-item .chk { font-size: 1.1rem; }
+.mission-progress { background: rgba(255,255,255,0.3); border-radius: 50px; height: 6px; margin-top: 10px; }
+.mission-progress-fill { background: var(--yellow); border-radius: 50px; height: 6px; transition: width 0.5s; }
+
+/* Streak */
+.streak-row { display: flex; gap: 10px; margin-bottom: 18px; }
+.streak-box {
+  flex: 1; background: white; border-radius: var(--radius-sm); padding: 14px;
+  box-shadow: var(--shadow); text-align: center;
+}
+.streak-box .big { font-size: 1.8rem; font-weight: 900; color: var(--orange); font-family: 'Baloo 2', cursive; }
+.streak-box .lbl { font-size: 0.78rem; color: var(--text-light); font-weight: 600; }
+
+/* Level bar */
+.level-card {
+  background: white; border-radius: var(--radius-sm); padding: 14px 18px;
+  box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.level-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; font-size: 0.92rem; }
+.xp-bar { background: #f0f0f5; border-radius: 50px; height: 12px; }
+.xp-fill { background: linear-gradient(90deg, var(--yellow), var(--orange)); border-radius: 50px; height: 12px; transition: width 0.6s ease; }
+
+/* Mode grid */
+.modes-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; color: var(--text); }
+.modes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.mode-card {
+  background: white; border-radius: var(--radius); padding: 18px 12px;
+  text-align: center; cursor: pointer; box-shadow: var(--shadow);
+  transition: all 0.22s; border: 3px solid transparent;
+  user-select: none; position: relative; overflow: hidden;
+}
+.mode-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.mode-card:active { transform: scale(0.96); }
+.mode-card.locked { opacity: 0.55; cursor: not-allowed; }
+.mode-card .mode-icon { font-size: 2.4rem; margin-bottom: 8px; }
+.mode-card .mode-name { font-weight: 800; font-size: 0.88rem; color: var(--text); }
+.mode-card .mode-desc { font-size: 0.72rem; color: var(--text-light); margin-top: 3px; }
+.mode-card .mode-stars { font-size: 0.8rem; margin-top: 5px; }
+.mode-card.cat-rechnen { border-color: #FFD23F; background: linear-gradient(145deg, #fffdf5, #fff9e0); }
+.mode-card.cat-geo { border-color: #3A86FF; background: linear-gradient(145deg, #f5f9ff, #e0ecff); }
+.mode-card.cat-logik { border-color: #9B5DE5; background: linear-gradient(145deg, #fdf5ff, #f0e0ff); }
+.mode-card.cat-bonus { border-color: #06D6A0; background: linear-gradient(145deg, #f5fffb, #e0fff4); }
+.badge-new {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--red); color: white; border-radius: 50px;
+  font-size: 0.6rem; font-weight: 800; padding: 2px 7px;
+}
+
+/* Abzeichen */
+.badges-section { margin-bottom: 24px; }
+.badges-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
+.badges-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge-item {
+  background: white; border-radius: var(--radius-sm); padding: 10px 14px;
+  box-shadow: var(--shadow); display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; font-weight: 700;
+}
+.badge-item.locked-b { opacity: 0.4; }
+.badge-item .badge-icon { font-size: 1.4rem; }
+
+/* Belohnungs-Shop */
+.shop-btn {
+  width: 100%; background: linear-gradient(135deg, #9B5DE5, #F15BB5);
+  color: white; border: none; border-radius: var(--radius); padding: 14px;
+  font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800;
+  cursor: pointer; margin-bottom: 10px; box-shadow: var(--shadow);
+  transition: transform 0.15s;
+}
+.shop-btn:hover { transform: translateY(-2px); }
+.reset-btn {
+  width: 100%; background: none; border: 2px solid #e0e0e0;
+  border-radius: var(--radius); padding: 12px;
+  font-family: 'Nunito', sans-serif; font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; color: var(--text-light); margin-bottom: 20px;
+  transition: all 0.2s;
+}
+.reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* Parent note */
+.parent-note {
+  background: #f5f5fa; border-radius: var(--radius-sm); padding: 14px 16px;
+  font-size: 0.78rem; color: #888; border-left: 4px solid #ddd; margin-bottom: 10px;
+}
+.parent-note strong { color: #555; }
+
+/* ── QUIZ SCREEN ── */
+#quizScreen { padding: 16px; max-width: 600px; margin: 0 auto; }
+
+.quiz-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px;
+}
+.quiz-mode-title { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; }
+.quiz-progress-row { display: flex; gap: 6px; margin-bottom: 16px; }
+.quiz-dot {
+  flex: 1; height: 8px; border-radius: 50px;
+  background: #e8e8f0; transition: background 0.3s;
+}
+.quiz-dot.done { background: var(--green); }
+.quiz-dot.current { background: var(--orange); }
+
+/* Mascot speech bubble */
+.speech-area {
+  display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px;
+}
+.mascot-sm { font-size: 2.5rem; flex-shrink: 0; }
+.speech-bubble {
+  background: white; border-radius: 18px 18px 18px 4px;
+  padding: 10px 14px; box-shadow: var(--shadow); font-size: 0.88rem;
+  font-weight: 600; color: var(--text); line-height: 1.4; flex: 1;
+}
+
+/* Question card */
+.question-card {
+  background: white; border-radius: var(--radius); padding: 22px;
+  box-shadow: var(--shadow); margin-bottom: 16px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.question-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--orange), var(--yellow));
+}
+.question-label { font-size: 0.8rem; font-weight: 700; color: var(--text-light); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+.question-text {
+  font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800;
+  color: var(--text); line-height: 1.3;
+}
+.question-hint { font-size: 0.82rem; color: var(--text-light); margin-top: 6px; }
+
+/* Geometry display */
+.geo-display {
+  display: flex; justify-content: center; align-items: center;
+  gap: 20px; flex-wrap: wrap; margin: 10px 0;
+}
+.geo-shape-svg { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); }
+
+/* Answer options */
+.options-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 14px;
+}
+.options-grid.four-cols { grid-template-columns: 1fr 1fr; }
+.option-btn {
+  background: white; border: 3px solid #e8e8f0; border-radius: var(--radius-sm);
+  padding: 14px 10px; font-family: 'Nunito', sans-serif; font-size: 1.1rem;
+  font-weight: 800; cursor: pointer; transition: all 0.18s;
+  text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  color: var(--text); position: relative; overflow: hidden;
+}
+.option-btn:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--orange); box-shadow: var(--shadow-hover); }
+.option-btn:active:not(:disabled) { transform: scale(0.96); }
+.option-btn.correct { background: #E8FFF5; border-color: var(--green) !important; color: var(--green-dark); }
+.option-btn.wrong { background: #FFF0F3; border-color: var(--red) !important; color: var(--red); }
+.option-btn:disabled { cursor: default; }
+
+/* Number input */
+.number-input-wrap {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.number-input {
+  font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800;
+  border: 3px solid #e8e8f0; border-radius: var(--radius-sm);
+  padding: 10px 20px; text-align: center; width: 120px;
+  outline: none; transition: border-color 0.2s; color: var(--text);
+}
+.number-input:focus { border-color: var(--orange); }
+.number-input.correct-in { border-color: var(--green); background: #E8FFF5; }
+.number-input.wrong-in { border-color: var(--red); background: #FFF0F3; }
+
+.check-btn {
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  color: white; border: none; border-radius: var(--radius-sm);
+  padding: 14px 28px; font-family: 'Nunito', sans-serif; font-size: 1.05rem;
+  font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(255,107,53,0.35);
+  transition: all 0.18s;
+}
+.check-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,53,0.45); }
+.check-btn:active { transform: scale(0.97); }
+
+/* Feedback */
+.feedback-banner {
+  border-radius: var(--radius-sm); padding: 14px 18px;
+  font-size: 0.95rem; font-weight: 700; text-align: center;
+  margin-bottom: 14px; display: none; animation: feedIn 0.3s ease;
+}
+@keyframes feedIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.feedback-banner.correct { background: linear-gradient(135deg, #E8FFF5, #D0FFE8); color: var(--green-dark); }
+.feedback-banner.wrong { background: linear-gradient(135deg, #FFF0F3, #FFE0E6); color: var(--red); }
+
+.next-btn {
+  width: 100%; background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: white; border: none; border-radius: var(--radius-sm);
+  padding: 15px; font-family: 'Nunito', sans-serif; font-size: 1.05rem;
+  font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(6,214,160,0.35);
+  transition: all 0.18s; display: none;
+}
+.next-btn:hover { transform: translateY(-2px); }
+
+/* ── RESULT SCREEN ── */
+#resultScreen { padding: 20px; max-width: 500px; margin: 0 auto; text-align: center; }
+.result-mascot { font-size: 5rem; animation: celebrate 0.5s ease; }
+@keyframes celebrate { 0% { transform: scale(0.5) rotate(-10deg); } 60% { transform: scale(1.2) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+.result-title { font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; margin: 12px 0 6px; color: var(--text); }
+.result-stars { font-size: 2rem; margin: 8px 0; }
+.result-stats {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0;
+}
+.result-stat {
+  background: white; border-radius: var(--radius-sm); padding: 12px 20px;
+  box-shadow: var(--shadow); font-weight: 800;
+}
+.result-stat .num { font-family: 'Baloo 2', cursive; font-size: 1.5rem; color: var(--orange); }
+.result-stat .lbl { font-size: 0.75rem; color: var(--text-light); }
+.result-earned { font-size: 0.9rem; margin: 10px 0 20px; color: var(--text-light); font-weight: 600; }
+.result-btn {
+  display: block; width: 100%; padding: 15px;
+  border-radius: var(--radius-sm); font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 800; cursor: pointer; border: none;
+  margin-bottom: 10px; transition: transform 0.15s;
+}
+.result-btn:hover { transform: translateY(-2px); }
+.result-btn.primary { background: linear-gradient(135deg, var(--orange), var(--yellow)); color: white; box-shadow: 0 4px 14px rgba(255,107,53,0.35); }
+.result-btn.secondary { background: white; color: var(--text); box-shadow: var(--shadow); }
+
+/* History */
+.history-row {
+  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 10px 0;
+}
+.history-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+  font-weight: 800;
+}
+.history-dot.c { background: #E8FFF5; color: var(--green-dark); }
+.history-dot.w { background: #FFF0F3; color: var(--red); }
+
+/* ── SHOP SCREEN ── */
+#shopScreen { padding: 20px; max-width: 600px; margin: 0 auto; }
+.shop-header { text-align: center; margin-bottom: 20px; }
+.shop-header h2 { font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800; }
+.shop-coins { font-size: 1.1rem; font-weight: 700; color: var(--orange); }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.shop-item {
+  background: white; border-radius: var(--radius); padding: 18px 14px;
+  text-align: center; box-shadow: var(--shadow); border: 3px solid #f0f0f8;
+}
+.shop-item .shop-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.shop-item .shop-name { font-weight: 800; font-size: 0.88rem; margin-bottom: 4px; }
+.shop-item .shop-desc { font-size: 0.75rem; color: var(--text-light); margin-bottom: 10px; }
+.buy-btn {
+  background: linear-gradient(135deg, var(--yellow), var(--orange-light));
+  border: none; border-radius: 50px; padding: 6px 16px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.82rem;
+  cursor: pointer; transition: transform 0.15s; display: flex; align-items: center; gap: 4px; margin: 0 auto;
+}
+.buy-btn:hover { transform: scale(1.07); }
+.buy-btn.owned { background: var(--green); color: white; cursor: default; }
+.buy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.shop-bought { font-size: 0.75rem; color: var(--green-dark); font-weight: 700; margin-top: 6px; }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: #2D2D2D; color: white; border-radius: 50px;
+  padding: 12px 24px; font-size: 0.9rem; font-weight: 700;
+  transition: transform 0.35s ease; z-index: 9999; white-space: nowrap;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── COINS ANIM ── */
+.coin-fly {
+  position: fixed; font-size: 1.4rem; pointer-events: none; z-index: 9998;
+  animation: flyUp 0.9s ease forwards;
+}
+@keyframes flyUp {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-80px) scale(1.5); opacity: 0; }
+}
+
+/* ── CONFETTI ── */
+.confetti-piece {
+  position: fixed; width: 10px; height: 10px; border-radius: 2px;
+  pointer-events: none; z-index: 9997;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  from { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .question-text { font-size: 1.5rem; }
+  .option-btn { font-size: 0.95rem; padding: 12px 8px; }
+  .modes-grid { grid-template-columns: repeat(2, 1fr); }
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Shapes for geometry */
+.shape-circle { border-radius: 50%; }
+.shape-border { border: 5px solid var(--blue); display: inline-block; }
+
+/* Tooltip / Spickzettel */
+.spick-btn {
+  background: var(--blue); color: white; border: none; border-radius: 50%;
+  width: 36px; height: 36px; font-size: 1rem; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform 0.2s;
+}
+.spick-btn:hover { transform: scale(1.1); }
+.spick-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 500;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.spick-modal.hidden { display: none; }
+.spick-content {
+  background: white; border-radius: var(--radius); padding: 22px;
+  max-width: 420px; width: 100%; max-height: 80vh; overflow-y: auto;
+}
+.spick-content h3 { font-family: 'Baloo 2', cursive; font-weight: 800; margin-bottom: 14px; font-size: 1.2rem; }
+.spick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.spick-item { text-align: center; padding: 14px 10px; background: #f8f8ff; border-radius: var(--radius-sm); }
+.spick-item svg { display: block; margin: 0 auto 6px; }
+.spick-item p { font-size: 0.8rem; font-weight: 700; }
+.spick-item small { font-size: 0.7rem; color: var(--text-light); }
+.close-spick {
+  width: 100%; margin-top: 14px; background: var(--orange); color: white;
+  border: none; border-radius: var(--radius-sm); padding: 12px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+}
+
+/* Sachaufgaben image hint */
+.sach-img { font-size: 2rem; margin-bottom: 8px; }
+
+/* Streak fire animation */
+.streak-fire { animation: firePop 0.4s ease; }
+@keyframes firePop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+
+/* ── DIFFICULTY TAG ── */
+.diff-tag {
+  display: inline-block; font-size: 0.7rem; font-weight: 800;
+  border-radius: 50px; padding: 2px 8px; margin-left: 6px;
+}
+.diff-easy { background: #E8FFF5; color: var(--green-dark); }
+.diff-mid { background: #FFF9E0; color: #B07A00; }
+.diff-hard { background: #FFF0F3; color: var(--red); }
+
+/* Tages-missionen bar */
+.day-streak-dots { display: flex; gap: 6px; margin-top: 8px; }
+.day-dot { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+.day-dot.lit { background: var(--yellow); }
+
+/* Logik Muster */
+.pattern-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; font-size: 1.6rem; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="topbar-brand">
+    <span class="fox">🦊</span> Fuchsi lernt Mathe
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="topbar-stats">
+      <div class="stat-pill"><span class="icon">⭐</span><span id="statStars">0</span></div>
+      <div class="stat-pill"><span class="icon">🪙</span><span id="statCoins">0</span></div>
+      <div class="stat-pill"><span class="icon">🔥</span><span id="statStreak">0</span></div>
+      <div class="stat-pill"><span class="icon">🏆</span> Lvl <span id="statLevel">1</span></div>
+    </div>
+    <button id="backBtn" onclick="goHome()">← Zurück</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════ HOME ════════════════════════════ -->
+<div id="homeScreen" class="screen active">
+  <div id="homeContent" style="padding:20px;max-width:700px;margin:0 auto">
+
+    <!-- Hero -->
+    <div class="home-hero">
+      <div class="mascot-big" id="mascotMood">🦊</div>
+      <h1>Hallo! Ich bin Fuchsi! 👋</h1>
+      <p id="fuchsiGreet">Worüber möchtest du heute lernen?</p>
+    </div>
+
+    <!-- Level -->
+    <div class="level-card">
+      <div class="level-header">
+        <span>⚡ Level <span id="levelNum">1</span> – <span id="levelName">Fuchsi-Lehrling</span></span>
+        <span style="color:var(--orange)"><span id="xpVal">0</span> / <span id="xpMax">50</span> XP</span>
+      </div>
+      <div class="xp-bar"><div class="xp-fill" id="xpBar" style="width:0%"></div></div>
+    </div>
+
+    <!-- Streak -->
+    <div class="streak-row">
+      <div class="streak-box">
+        <div class="big" id="streakNum">0</div>
+        <div class="lbl">🔥 Tages-Serie</div>
+      </div>
+      <div class="streak-box">
+        <div class="big" id="correctNum">0</div>
+        <div class="lbl">✅ Richtig heute</div>
+      </div>
+      <div class="streak-box">
+        <div class="big" id="totalNum">0</div>
+        <div class="lbl">🎯 Aufgaben gesamt</div>
+      </div>
+    </div>
+
+    <!-- Tagesmissionen -->
+    <div class="missions-card">
+      <h3>🎯 Tagesmissionen</h3>
+      <div id="missionsList"></div>
+      <div class="mission-progress"><div class="mission-progress-fill" id="missionBar" style="width:0%"></div></div>
+    </div>
+
+    <!-- Abzeichen -->
+    <div class="badges-section">
+      <div class="badges-title">🏅 Meine Abzeichen</div>
+      <div class="badges-row" id="badgesRow"></div>
+    </div>
+
+    <!-- Lernwelten -->
+    <div class="modes-title">📚 Lernwelten wählen</div>
+    <div class="modes-grid" id="modesGrid"></div>
+
+    <!-- Shop & Reset -->
+    <button class="shop-btn" onclick="openShop()">🛍️ Belohnungs-Laden öffnen · <span id="shopCoins">0</span> 🪙</button>
+    <button class="reset-btn" onclick="resetProgress()">↺ Fortschritt zurücksetzen</button>
+
+    <div class="parent-note">
+      <strong>Hinweis für Eltern:</strong> Diese App wurde für Kinder am Ende der 1. Klasse entwickelt. Sie enthält Rechnen (bis 20), Geometrie und Logikaufgaben mit spielerischer Motivation. Kein Internet nötig, kein Login, kein Datenschutzproblem. Der Fortschritt wird temporär im Browserspeicher gehalten.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ QUIZ ════════════════════════════ -->
+<div id="quizScreen" class="screen">
+  <div style="padding:16px;max-width:600px;margin:0 auto">
+
+    <div class="quiz-header">
+      <div>
+        <div class="quiz-mode-title" id="quizModeTitle">Plusaufgaben</div>
+        <div style="font-size:0.78rem;color:var(--text-light)" id="quizQCounter">Aufgabe 1 von 8</div>
+      </div>
+      <button class="spick-btn" id="spickBtn" onclick="openSpick()" title="Hilfe">❓</button>
+    </div>
+
+    <div class="quiz-progress-row" id="quizDots"></div>
+
+    <!-- Speech bubble -->
+    <div class="speech-area">
+      <div class="mascot-sm">🦊</div>
+      <div class="speech-bubble" id="speechText">Du schaffst das!</div>
+    </div>
+
+    <!-- Question card -->
+    <div class="question-card">
+      <div class="question-label" id="questionLabel">Rechne:</div>
+      <div class="question-text" id="questionText">5 + 3 = ?</div>
+      <div class="question-hint" id="questionHint"></div>
+      <div id="geoDisplay" class="geo-display" style="display:none"></div>
+      <div id="patternDisplay" class="pattern-row" style="display:none"></div>
+    </div>
+
+    <!-- Multiple choice -->
+    <div class="options-grid" id="optionsGrid" style="display:none"></div>
+
+    <!-- Number input -->
+    <div class="number-input-wrap" id="inputWrap" style="display:none">
+      <input type="number" class="number-input" id="numInput" min="0" max="99" placeholder="?" autocomplete="off" inputmode="numeric">
+      <button class="check-btn" onclick="checkInput()">Prüfen ✓</button>
+    </div>
+
+    <!-- Feedback -->
+    <div class="feedback-banner" id="feedbackBanner"></div>
+
+    <!-- History of this round -->
+    <div class="history-row" id="historyRow"></div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Weiter →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════ RESULT ════════════════════════════ -->
+<div id="resultScreen" class="screen">
+  <div style="max-width:500px;margin:0 auto;padding:24px;text-align:center">
+    <div class="result-mascot" id="resultMascot">🦊</div>
+    <div class="result-title" id="resultTitle">Super gemacht!</div>
+    <div class="result-stars" id="resultStars">⭐⭐⭐</div>
+    <div class="result-earned" id="resultEarned"></div>
+
+    <div class="result-stats">
+      <div class="result-stat"><div class="num" id="resCorrect">0</div><div class="lbl">Richtig ✅</div></div>
+      <div class="result-stat"><div class="num" id="resWrong">0</div><div class="lbl">Falsch ❌</div></div>
+      <div class="result-stat"><div class="num" id="resCoins">+0</div><div class="lbl">Münzen 🪙</div></div>
+    </div>
+
+    <button class="result-btn primary" onclick="replayMode()">🔄 Nochmal spielen</button>
+    <button class="result-btn secondary" onclick="goHome()">🏠 Zurück zum Menü</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════ SHOP ════════════════════════════ -->
+<div id="shopScreen" class="screen">
+  <div style="max-width:600px;margin:0 auto;padding:20px">
+    <div class="shop-header">
+      <h2>🛍️ Belohnungs-Laden</h2>
+      <div class="shop-coins">Du hast: <span id="shopCoinCount">0</span> 🪙</div>
+      <p style="font-size:0.8rem;color:var(--text-light);margin-top:4px">Verdiene Münzen beim Lösen von Aufgaben!</p>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <button class="result-btn secondary" style="margin-top:20px;border:2px solid #eee" onclick="goHome()">← Zurück</button>
+  </div>
+</div>
+
+<!-- ════════════════ SPICKZETTEL MODAL ════════════════ -->
+<div id="spickModal" class="spick-modal hidden" onclick="if(event.target===this)closeSpick()">
+  <div class="spick-content">
+    <h3>📐 Geometrie-Spickzettel</h3>
+    <div class="spick-grid">
+      <div class="spick-item">
+        <svg width="60" height="60"><circle cx="30" cy="30" r="25" fill="none" stroke="#3A86FF" stroke-width="4"/></svg>
+        <p>Kreis</p><small>0 Ecken · 0 Seiten</small>
+      </div>
+      <div class="spick-item">
+        <svg width="60" height="60"><rect x="8" y="8" width="44" height="44" fill="none" stroke="#FF6B35" stroke-width="4"/></svg>
+        <p>Quadrat</p><small>4 Ecken · 4 gleiche Seiten</small>
+      </div>
+      <div class="spick-item">
+        <svg width="60" height="60"><rect x="4" y="14" width="52" height="32" fill="none" stroke="#06D6A0" stroke-width="4"/></svg>
+        <p>Rechteck</p><small>4 Ecken · 2 Paar Seiten</small>
+      </div>
+      <div class="spick-item">
+        <svg width="60" height="60"><polygon points="30,5 58,55 2,55" fill="none" stroke="#9B5DE5" stroke-width="4"/></svg>
+        <p>Dreieck</p><small>3 Ecken · 3 Seiten</small>
+      </div>
+    </div>
+    <div style="margin-top:14px;background:#f8f8ff;border-radius:12px;padding:12px;font-size:0.82rem;line-height:1.7">
+      <b>💡 Merke:</b><br>
+      ⬛ Quadrat = alle 4 Seiten gleich lang<br>
+      ▬ Rechteck = 2 lange + 2 kurze Seiten<br>
+      🔺 Dreieck = immer 3 Ecken und 3 Seiten<br>
+      ⭕ Kreis = rund, keine Ecken
+    </div>
+    <button class="close-spick" onclick="closeSpick()">Verstanden! ✓</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════════
+let state = {
+  stars: 0, coins: 0, xp: 0, level: 1,
+  streak: 0, correctToday: 0, totalDone: 0,
+  missionsCompleted: [false, false, false],
+  badges: {},
+  shop: {},
+  modeStars: {},
+  lastPlayDate: null
+};
+
+const LEVELS = [
+  { name:'Fuchsi-Lehrling', xp:0 },
+  { name:'Zahlen-Fuchs', xp:50 },
+  { name:'Rechen-Profi', xp:120 },
+  { name:'Formen-Meister', xp:220 },
+  { name:'Logik-Held', xp:360 },
+  { name:'Super-Fuchsi', xp:550 },
+  { name:'Mathe-Champion', xp:800 },
+];
+
+const MISSIONS = [
+  { text: '5 Aufgaben richtig lösen', icon: '✏️', target: 5, key: 'correct5' },
+  { text: 'Geometrie spielen', icon: '🔷', target: 1, key: 'geo1' },
+  { text: '3 verschiedene Modi spielen', icon: '🌍', target: 3, key: 'modes3' },
+];
+
+const BADGES_DEF = [
+  { id:'first', icon:'🌟', name:'Erstes Mal!', desc:'Erste Aufgabe gelöst', check: s => s.totalDone >= 1 },
+  { id:'streak5', icon:'🔥', name:'Fünf-Serie!', desc:'5 richtig in Folge', check: s => s.streak >= 5 },
+  { id:'coins50', icon:'🪙', name:'Sparfuchs', desc:'50 Münzen gesammelt', check: s => s.coins >= 50 },
+  { id:'geo', icon:'🔷', name:'Formen-Fan', desc:'Geometrie gemeistert', check: s => (s.modeStars['geo']||0) >= 3 },
+  { id:'logic', icon:'🧩', name:'Denker', desc:'Logik-Held', check: s => (s.modeStars['logik']||0) >= 3 },
+  { id:'level3', icon:'🏆', name:'Level 3!', desc:'Level 3 erreicht', check: s => s.level >= 3 },
+  { id:'perfect', icon:'💎', name:'Perfekt!', desc:'8/8 in einer Runde', check: s => s._lastPerfect },
+  { id:'allmode', icon:'🌈', name:'Alleskönner', desc:'Alle Modi gespielt', check: s => Object.keys(s.modeStars).length >= 5 },
+];
+
+const SHOP_ITEMS = [
+  { id:'theme_fox', icon:'🦊', name:'Fuchs-Thema', desc:'Fuchsi im Regenbogen!', cost:20 },
+  { id:'avatar_star', icon:'⭐', name:'Stern-Avatar', desc:'Leuchte wie ein Stern!', cost:30 },
+  { id:'extra_hint', icon:'💡', name:'Hilfe-Joker', desc:'3 extra Hinweise!', cost:25 },
+  { id:'bg_night', icon:'🌙', name:'Nacht-Modus', desc:'Dunkler Hintergrund', cost:40 },
+  { id:'confetti', icon:'🎉', name:'Konfetti-Feier', desc:'Konfetti bei richtigen Antworten!', cost:15 },
+  { id:'trophy', icon:'🏆', name:'Goldpokal', desc:'Zeig, dass du Mathe liebst!', cost:60 },
+];
+
+const MODES = [
+  { id:'plus', name:'Plusaufgaben', icon:'➕', cat:'rechnen', desc:'Zahlen zusammenzählen', diff:'easy' },
+  { id:'minus', name:'Minusaufgaben', icon:'➖', cat:'rechnen', desc:'Zahlen wegnehmen', diff:'easy' },
+  { id:'mixed', name:'Gemischt', icon:'🔀', cat:'rechnen', desc:'Plus und Minus zusammen', diff:'mid' },
+  { id:'double', name:'Verdoppeln', icon:'✌️', cat:'rechnen', desc:'Eine Zahl verdoppeln', diff:'easy' },
+  { id:'sach', name:'Sachaufgaben', icon:'📖', cat:'rechnen', desc:'Kleine Geschichten', diff:'mid' },
+  { id:'geo', name:'Geometrie', icon:'🔷', cat:'geo', desc:'Formen und Figuren', diff:'mid' },
+  { id:'logik', name:'Logik & Muster', icon:'🧩', cat:'logik', desc:'Knobeln und Denken', diff:'hard' },
+];
+
+// ══════════════════════════════════════════════════════════════
+//  SAVE / LOAD
+// ══════════════════════════════════════════════════════════════
+function saveState() {
+  try { localStorage.setItem('fuchsi_state', JSON.stringify(state)); } catch(e){}
+}
+function loadState() {
+  try {
+    const s = localStorage.getItem('fuchsi_state');
+    if(s) state = Object.assign(state, JSON.parse(s));
+  } catch(e){}
+}
+
+// ══════════════════════════════════════════════════════════════
+//  QUIZ STATE
+// ══════════════════════════════════════════════════════════════
+let currentMode = null;
+let questions = [];
+let qIndex = 0;
+let roundCorrect = 0;
+let roundWrong = 0;
+let roundCoins = 0;
+let historyArr = [];
+let currentQ = null;
+let answered = false;
+let modesPlayedThisSession = new Set();
+let missionCorrectThisSession = 0;
+let consecutiveCorrect = 0;
+
+// ══════════════════════════════════════════════════════════════
+//  QUESTION GENERATORS
+// ══════════════════════════════════════════════════════════════
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function pick(arr){ return arr[rnd(0,arr.length-1)]; }
+
+function genPlus(){
+  let a=rnd(1,12), b=rnd(1,12-a+4);
+  if(a+b>20){b=20-a;}
+  return { text:`${a} + ${b} = ?`, answer:a+b, type:'input', label:'Rechne:' };
+}
+function genMinus(){
+  let a=rnd(2,20), b=rnd(1,a);
+  return { text:`${a} − ${b} = ?`, answer:a-b, type:'input', label:'Rechne:' };
+}
+function genMixed(){
+  return rnd(0,1)===0 ? genPlus() : genMinus();
+}
+function genDouble(){
+  let a=rnd(1,10);
+  return { text:`${a} + ${a} = ?`, answer:a*2, type:'input', label:'Verdopple die Zahl:', hint:`Was ist ${a} mal 2?` };
+}
+
+const SACH_TEMPLATES = [
+  (a,b)=>({text:`Lena hat ${a} Äpfel 🍎.\nSie bekommt noch ${b} dazu.\nWie viele hat sie jetzt?`, answer:a+b, emoji:'🍎'}),
+  (a,b)=>({text:`Tim hat ${a+b} Bonbons 🍬.\nEr verschenkt ${b} davon.\nWie viele bleiben ihm?`, answer:a, emoji:'🍬'}),
+  (a,b)=>({text:`Im Park spielen ${a} Kinder 🧒.\nDann kommen ${b} neue dazu.\nWie viele Kinder sind es jetzt?`, answer:a+b, emoji:'🧒'}),
+  (a,b)=>({text:`Emma hat ${a+b} Buntstifte ✏️.\nSie leiht ${b} aus.\nWie viele hat sie noch?`, answer:a, emoji:'✏️'}),
+  (a,b)=>({text:`Auf dem Baum sitzen ${a} Vögel 🐦.\nEs fliegen ${b} weg.\nWie viele bleiben?`, answer:a-b, emoji:'🐦'}),
+  (a,b)=>({text:`In der Schachtel sind ${a} Kugeln.\n${b} Kugeln sind blau, der Rest ist rot.\nWie viele sind rot?`, answer:a-b, emoji:'🔴'}),
+];
+function genSach(){
+  let tpl=pick(SACH_TEMPLATES), a=rnd(3,12), b=rnd(1,a-1);
+  let t=tpl(a,b);
+  return { text:t.text, answer:t.answer, type:'input', label:'Sachaufgabe:', hint:'Lies genau!', emoji:t.emoji };
+}
+
+// Geometry questions
+const GEO_QUESTIONS = [
+  { text:'Wie viele Ecken hat ein Dreieck?', answer:'3', options:['2','3','4','5'], label:'Geometrie-Frage:' },
+  { text:'Wie viele Seiten hat ein Quadrat?', answer:'4', options:['3','4','5','6'], label:'Geometrie-Frage:' },
+  { text:'Welche Form hat KEINE Ecken?', answer:'Kreis', options:['Dreieck','Kreis','Quadrat','Rechteck'], label:'Welche Form ist es?' },
+  { text:'Wie viele Ecken hat ein Rechteck?', answer:'4', options:['2','3','4','6'], label:'Geometrie-Frage:' },
+  { text:'Ein Quadrat hat … gleich lange Seiten.', answer:'4', options:['2','3','4','8'], label:'Fülle die Lücke:' },
+  { text:'Welche Form ist das?', answer:'Dreieck', options:['Kreis','Rechteck','Dreieck','Quadrat'], label:'Erkenne die Form:', showShape:'triangle' },
+  { text:'Welche Form ist das?', answer:'Kreis', options:['Dreieck','Kreis','Quadrat','Rechteck'], label:'Erkenne die Form:', showShape:'circle' },
+  { text:'Welche Form ist das?', answer:'Quadrat', options:['Kreis','Rechteck','Dreieck','Quadrat'], label:'Erkenne die Form:', showShape:'square' },
+  { text:'Welche Form ist das?', answer:'Rechteck', options:['Kreis','Rechteck','Dreieck','Quadrat'], label:'Erkenne die Form:', showShape:'rectangle' },
+  { text:'Wie viele Seiten hat ein Dreieck?', answer:'3', options:['2','3','4','5'], label:'Geometrie-Frage:' },
+  { text:'Welche Form ist rund?', answer:'Kreis', options:['Quadrat','Rechteck','Kreis','Dreieck'], label:'Welche Form ist rund?' },
+  { text:'Ein Rechteck hat … Paar gleich lange Seiten.', answer:'2', options:['1','2','3','4'], label:'Fülle die Lücke:' },
+  { text:'Welche Form hat 3 Ecken UND 3 Seiten?', answer:'Dreieck', options:['Quadrat','Rechteck','Kreis','Dreieck'], label:'Geometrie-Frage:' },
+  { text:'Wie viele Ecken hat ein Kreis?', answer:'0', options:['0','1','2','4'], label:'Geometrie-Frage:' },
+  { text:'Ein Würfel ist ein 3D-Körper.\nWie viele Flächen hat er?', answer:'6', options:['4','5','6','8'], label:'3D-Form:' },
+];
+
+// Logic questions
+function genLogik(){
+  const types = ['reihe','muster','passt_nicht','vergleich'];
+  const t = pick(types);
+  if(t==='reihe') return genReihe();
+  if(t==='muster') return genMuster();
+  if(t==='passt_nicht') return genPasstNicht();
+  return genVergleich();
+}
+
+function genReihe(){
+  const starts = [[1,2,3,4,5],[2,4,6,8,10],[1,3,5,7,9],[5,10,15,20,25],[10,9,8,7,6],[3,6,9,12,15]];
+  const seq = pick(starts);
+  const diff = seq[1]-seq[0];
+  const shown = seq.slice(0,4);
+  const ans = seq[4];
+  const wrongs = [ans+1, ans-1, ans+diff, ans-diff].filter(x=>x!==ans&&x>0);
+  const opts = shuffle([String(ans), ...wrongs.slice(0,3).map(String)]);
+  return {
+    text:`Was kommt als Nächstes?\n${shown.join(' – ')} – ?`,
+    answer: String(ans), options: opts,
+    label: 'Zahlenreihe:', type:'choice'
+  };
+}
+
+const MUSTER_SETS = [
+  { seq:['🔴','🔵','🔴','🔵','?'], ans:'🔴', wrongs:['🟡','🟢','🟠'] },
+  { seq:['⭐','⭐','🌙','⭐','⭐','?'], ans:'🌙', wrongs:['⭐','☀️','🔥'] },
+  { seq:['🐱','🐶','🐱','🐶','?'], ans:'🐱', wrongs:['🐹','🐰','🐻'] },
+  { seq:['🔺','⬛','🔺','⬛','?'], ans:'🔺', wrongs:['⭐','🔵','🟡'] },
+  { seq:['1️⃣','2️⃣','1️⃣','2️⃣','?'], ans:'1️⃣', wrongs:['3️⃣','4️⃣','5️⃣'] },
+  { seq:['🍎','🍊','🍎','🍊','?'], ans:'🍎', wrongs:['🍋','🍇','🍓'] },
+];
+function genMuster(){
+  const m = pick(MUSTER_SETS);
+  const opts = shuffle([m.ans, ...m.wrongs.slice(0,3)]);
+  return {
+    text: `Welches Zeichen fehlt?\n${m.seq.join(' ')}`,
+    answer: m.ans, options: opts,
+    label: 'Muster erkennen:', type:'choice',
+    isEmoji: true
+  };
+}
+
+const PASST_NICHT = [
+  { items:['Hund','Katze','Fisch','Stuhl'], odd:'Stuhl', hint:'Was ist kein Tier?' },
+  { items:['3','7','5','8'], odd:'8', hint:'Welche Zahl ist gerade?' },
+  { items:['Apfel','Birne','Banane','Karotte'], odd:'Karotte', hint:'Was ist kein Obst?' },
+  { items:['Kreis','Dreieck','Wolke','Quadrat'], odd:'Wolke', hint:'Was ist keine Grundform?' },
+  { items:['2','4','6','7'], odd:'7', hint:'Welche Zahl ist ungerade?' },
+  { items:['Rot','Blau','Groß','Grün'], odd:'Groß', hint:'Was ist keine Farbe?' },
+  { items:['10','5','15','3'], odd:'3', hint:'Was ist kein Vielfaches von 5?' },
+  { items:['Sonne','Mond','Stern','Tisch'], odd:'Tisch', hint:'Was gehört nicht in den Himmel?' },
+];
+function genPasstNicht(){
+  const p = pick(PASST_NICHT);
+  const opts = shuffle([...p.items]);
+  return {
+    text: `${p.items.join('   ')}`,
+    answer: p.odd, options: opts,
+    label: 'Was passt NICHT dazu?', type:'choice',
+    hint: p.hint
+  };
+}
+
+const VERGLEICH = [
+  { text:'Was ist mehr: 12 oder 9?', answer:'12', options:['9','12'] },
+  { text:'Was ist weniger: 5 oder 8?', answer:'5', options:['5','8'] },
+  { text:'Was ist mehr: 15 oder 17?', answer:'17', options:['15','17'] },
+  { text:'Was ist weniger: 11 oder 13?', answer:'11', options:['11','13'] },
+  { text:'3 + 4 oder 6 + 1 – welches ist größer?', answer:'Gleich groß!', options:['3 + 4','6 + 1','Gleich groß!'] },
+  { text:'Welches Ergebnis ist größer: 5+3 oder 4+5?', answer:'4 + 5', options:['5 + 3','4 + 5','Gleich'] },
+  { text:'Lisa hat 8 Aufkleber, Tom hat 11.\nWer hat mehr?', answer:'Tom', options:['Lisa','Tom','Beide gleich'] },
+  { text:'Was ist die größte Zahl?\n14 · 9 · 17 · 12', answer:'17', options:['14','9','17','12'] },
+];
+function genVergleich(){
+  const v = pick(VERGLEICH);
+  return { ...v, label:'Vergleiche:', type:'choice' };
+}
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+
+function generateQuestions(mode, count=8){
+  let qs=[];
+  if(mode==='plus') for(let i=0;i<count;i++) qs.push(genPlus());
+  else if(mode==='minus') for(let i=0;i<count;i++) qs.push(genMinus());
+  else if(mode==='mixed') for(let i=0;i<count;i++) qs.push(genMixed());
+  else if(mode==='double') for(let i=0;i<count;i++) qs.push(genDouble());
+  else if(mode==='sach') for(let i=0;i<count;i++) qs.push(genSach());
+  else if(mode==='geo'){
+    let pool = shuffle([...GEO_QUESTIONS]);
+    for(let i=0;i<count;i++) qs.push({...pool[i%pool.length], type:'choice'});
+  }
+  else if(mode==='logik') for(let i=0;i<count;i++) qs.push(genLogik());
+  return qs;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  SCREENS
+// ══════════════════════════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('backBtn').style.display = id==='homeScreen' ? 'none' : 'block';
+  document.getElementById('spickBtn').style.display = id==='quizScreen' ? 'flex' : 'none';
+}
+function goHome(){
+  showScreen('homeScreen');
+  renderHome();
+}
+function openShop(){ showScreen('shopScreen'); renderShop(); }
+
+// ══════════════════════════════════════════════════════════════
+//  HOME RENDER
+// ══════════════════════════════════════════════════════════════
+function renderHome(){
+  document.getElementById('statStars').textContent = state.stars;
+  document.getElementById('statCoins').textContent = state.coins;
+  document.getElementById('statStreak').textContent = state.streak;
+  document.getElementById('statLevel').textContent = state.level;
+  document.getElementById('shopCoins').textContent = state.coins;
+  document.getElementById('shopCoinCount').textContent = state.coins;
+
+  // Level
+  const lvlIdx = Math.min(state.level-1, LEVELS.length-1);
+  const nextLvl = LEVELS[Math.min(state.level, LEVELS.length-1)];
+  const prevLvl = LEVELS[lvlIdx];
+  const xpNeeded = nextLvl ? nextLvl.xp - prevLvl.xp : 999;
+  const xpProgress = nextLvl ? state.xp - prevLvl.xp : 0;
+  const pct = nextLvl ? Math.min(100, Math.round(xpProgress/xpNeeded*100)) : 100;
+
+  document.getElementById('levelNum').textContent = state.level;
+  document.getElementById('levelName').textContent = LEVELS[lvlIdx].name;
+  document.getElementById('xpVal').textContent = xpProgress;
+  document.getElementById('xpMax').textContent = xpNeeded;
+  document.getElementById('xpBar').style.width = pct+'%';
+
+  document.getElementById('streakNum').textContent = state.streak;
+  document.getElementById('correctNum').textContent = state.correctToday;
+  document.getElementById('totalNum').textContent = state.totalDone;
+
+  // Fuchsi mood & greeting
+  const greetings = [
+    'Was möchtest du heute lernen?',
+    'Ich freue mich, dass du da bist! 🎉',
+    'Auf geht\'s! Du schaffst das! 💪',
+    'Heute wird ein toller Lerntag!',
+    'Toll, dass du wieder übst! ⭐',
+  ];
+  document.getElementById('fuchsiGreet').textContent = pick(greetings);
+
+  // Missions
+  const mc = state.missionsCompleted;
+  const done = mc.filter(Boolean).length;
+  document.getElementById('missionBar').style.width = (done/3*100)+'%';
+  const ml = document.getElementById('missionsList');
+  ml.innerHTML = '';
+  MISSIONS.forEach((m,i)=>{
+    const d = mc[i];
+    ml.innerHTML += `<div class="mission-item${d?' done':''}"><span class="chk">${d?'✅':m.icon}</span> ${m.text}</div>`;
+  });
+
+  // Badges
+  const br = document.getElementById('badgesRow');
+  br.innerHTML = '';
+  BADGES_DEF.forEach(b=>{
+    const earned = state.badges[b.id];
+    br.innerHTML += `<div class="badge-item${earned?'':' locked-b'}" title="${b.desc}"><span class="badge-icon">${b.icon}</span><span>${b.name}</span></div>`;
+  });
+
+  // Modes grid
+  const mg = document.getElementById('modesGrid');
+  mg.innerHTML = '';
+  MODES.forEach(m=>{
+    const stars = state.modeStars[m.id] || 0;
+    const starStr = '⭐'.repeat(stars) + '☆'.repeat(3-stars);
+    const diffTag = m.diff==='easy'?'<span class="diff-tag diff-easy">Leicht</span>':m.diff==='mid'?'<span class="diff-tag diff-mid">Mittel</span>':'<span class="diff-tag diff-hard">Knifflig</span>';
+    mg.innerHTML += `
+      <div class="mode-card cat-${m.cat}" onclick="startMode('${m.id}')">
+        <div class="mode-icon">${m.icon}</div>
+        <div class="mode-name">${m.name} ${diffTag}</div>
+        <div class="mode-desc">${m.desc}</div>
+        <div class="mode-stars">${starStr}</div>
+      </div>`;
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  START MODE
+// ══════════════════════════════════════════════════════════════
+function startMode(modeId){
+  currentMode = modeId;
+  questions = generateQuestions(modeId, 8);
+  qIndex = 0; roundCorrect=0; roundWrong=0; roundCoins=0;
+  historyArr=[];
+  modesPlayedThisSession.add(modeId);
+
+  const m = MODES.find(x=>x.id===modeId);
+  document.getElementById('quizModeTitle').textContent = m.name;
+
+  showScreen('quizScreen');
+  document.getElementById('spickBtn').style.display = (modeId==='geo') ? 'flex' : 'none';
+  renderQuestion();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RENDER QUESTION
+// ══════════════════════════════════════════════════════════════
+const SPEECH_CORRECT = ['Super! 🎉','Richtig! Du bist toll!','Ja! Weiter so! 🌟','Genial! 🦊','Fantastisch!','Das war perfekt! ⭐'];
+const SPEECH_WRONG = ['Fast! Probier es gleich nochmal!','Nicht ganz – kein Problem!','Bleib dran, du schaffst das! 💪','Schau nochmal hin – du kannst das!'];
+const SPEECH_START = ['Auf geht\'s! 💪','Du schaffst das!','Ich glaube an dich! 🦊','Los! Zeig was du kannst!','Konzentriere dich – du bist super!'];
+
+function renderQuestion(){
+  answered = false;
+  currentQ = questions[qIndex];
+
+  // Dots
+  const dots = document.getElementById('quizDots');
+  dots.innerHTML = '';
+  for(let i=0;i<questions.length;i++){
+    const d = document.createElement('div');
+    d.className = 'quiz-dot' + (i<qIndex?' done':i===qIndex?' current':'');
+    dots.appendChild(d);
+  }
+
+  document.getElementById('quizQCounter').textContent = `Aufgabe ${qIndex+1} von ${questions.length}`;
+  document.getElementById('speechText').textContent = pick(SPEECH_START);
+  document.getElementById('questionLabel').textContent = currentQ.label||'Rechne:';
+
+  // Question text
+  const qt = document.getElementById('questionText');
+  qt.textContent = currentQ.text;
+  qt.style.fontSize = currentQ.text.length > 40 ? '1.2rem' : '2rem';
+
+  document.getElementById('questionHint').textContent = currentQ.hint||'';
+  document.getElementById('feedbackBanner').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('historyRow').innerHTML = historyArr.map(h=>`<div class="history-dot ${h?'c':'w'}">${h?'✓':'✗'}</div>`).join('');
+
+  // Geo shape
+  const gd = document.getElementById('geoDisplay');
+  gd.style.display = 'none'; gd.innerHTML = '';
+  if(currentQ.showShape){
+    gd.style.display = 'flex';
+    gd.innerHTML = getShapeSVG(currentQ.showShape);
+  }
+
+  // Pattern display
+  const pd = document.getElementById('patternDisplay');
+  pd.style.display = 'none'; pd.innerHTML = '';
+
+  // Render type
+  if(currentQ.type==='choice'){
+    document.getElementById('inputWrap').style.display = 'none';
+    const og = document.getElementById('optionsGrid');
+    og.style.display = 'grid';
+    og.innerHTML = '';
+    const opts = currentQ.options || [];
+    og.style.gridTemplateColumns = opts.length <= 2 ? '1fr 1fr' : '1fr 1fr';
+    opts.forEach(opt=>{
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = ()=>checkChoice(opt, btn);
+      og.appendChild(btn);
+    });
+  } else {
+    document.getElementById('optionsGrid').style.display = 'none';
+    document.getElementById('inputWrap').style.display = 'flex';
+    const ni = document.getElementById('numInput');
+    ni.value = '';
+    ni.className = 'number-input';
+    ni.focus();
+    ni.onkeydown = e => { if(e.key==='Enter') checkInput(); };
+  }
+}
+
+function getShapeSVG(shape){
+  const svgs = {
+    circle: `<div class="geo-shape-svg"><svg width="100" height="100"><circle cx="50" cy="50" r="40" fill="#BAD9FF" stroke="#3A86FF" stroke-width="5"/></svg><span>???</span></div>`,
+    square: `<div class="geo-shape-svg"><svg width="100" height="100"><rect x="10" y="10" width="80" height="80" fill="#FFE5B4" stroke="#FF6B35" stroke-width="5"/></svg><span>???</span></div>`,
+    rectangle: `<div class="geo-shape-svg"><svg width="120" height="80"><rect x="8" y="8" width="104" height="64" fill="#C8F5E8" stroke="#06D6A0" stroke-width="5" rx="4"/></svg><span>???</span></div>`,
+    triangle: `<div class="geo-shape-svg"><svg width="100" height="100"><polygon points="50,8 94,92 6,92" fill="#E8D0FF" stroke="#9B5DE5" stroke-width="5"/></svg><span>???</span></div>`,
+  };
+  return svgs[shape]||'';
+}
+
+// ══════════════════════════════════════════════════════════════
+//  CHECK ANSWER
+// ══════════════════════════════════════════════════════════════
+function checkChoice(chosen, btn){
+  if(answered) return;
+  answered = true;
+  const correct = String(chosen).trim() === String(currentQ.answer).trim();
+  handleResult(correct, btn);
+  // Highlight correct
+  document.querySelectorAll('.option-btn').forEach(b=>{
+    b.disabled = true;
+    if(b.textContent.trim()===String(currentQ.answer).trim()) b.classList.add('correct');
+  });
+  if(!correct) btn.classList.add('wrong');
+}
+
+function checkInput(){
+  if(answered) return;
+  const ni = document.getElementById('numInput');
+  const val = parseInt(ni.value);
+  if(isNaN(val)) { ni.focus(); return; }
+  answered = true;
+  const correct = val === Number(currentQ.answer);
+  ni.className = 'number-input '+(correct?'correct-in':'wrong-in');
+  ni.disabled = true;
+  handleResult(correct, null);
+}
+
+function handleResult(correct, btn){
+  historyArr.push(correct);
+  document.getElementById('historyRow').innerHTML = historyArr.map(h=>`<div class="history-dot ${h?'c':'w'}">${h?'✓':'✗'}</div>`).join('');
+
+  const fb = document.getElementById('feedbackBanner');
+  fb.style.display = 'block';
+
+  if(correct){
+    roundCorrect++;
+    state.correctToday++; state.totalDone++;
+    consecutiveCorrect++;
+    state.streak = Math.max(state.streak, consecutiveCorrect);
+    missionCorrectThisSession++;
+    const coins = 2 + (consecutiveCorrect >= 3 ? 1 : 0);
+    const xp = 5 + (consecutiveCorrect >= 5 ? 3 : 0);
+    state.coins += coins; roundCoins += coins;
+    state.xp += xp;
+    checkLevelUp();
+
+    const bonus = consecutiveCorrect >= 3 ? ` (+Bonus 🔥 ${consecutiveCorrect} in Folge!)` : '';
+    fb.className = 'feedback-banner correct';
+    fb.textContent = pick(SPEECH_CORRECT) + bonus;
+    document.getElementById('speechText').textContent = pick(SPEECH_CORRECT);
+
+    flyCoins(coins);
+    if(state.shop['confetti']) launchConfetti();
+  } else {
+    roundWrong++;
+    consecutiveCorrect = 0;
+    fb.className = 'feedback-banner wrong';
+    fb.textContent = pick(SPEECH_WRONG) + (currentQ.type!=='choice' ? ` Die Antwort war: ${currentQ.answer}` : '');
+    document.getElementById('speechText').textContent = pick(SPEECH_WRONG);
+  }
+
+  checkMissions();
+  checkBadges();
+  saveState();
+
+  document.getElementById('nextBtn').style.display = 'block';
+
+  // Update stat bar
+  document.getElementById('statStars').textContent = state.stars;
+  document.getElementById('statCoins').textContent = state.coins;
+  document.getElementById('statStreak').textContent = state.streak;
+  document.getElementById('statLevel').textContent = state.level;
+}
+
+function nextQuestion(){
+  qIndex++;
+  if(qIndex >= questions.length){
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function replayMode(){ startMode(currentMode); }
+
+// ══════════════════════════════════════════════════════════════
+//  RESULT
+// ══════════════════════════════════════════════════════════════
+function showResult(){
+  showScreen('resultScreen');
+
+  const total = questions.length;
+  const pct = roundCorrect / total;
+
+  let title, mascot;
+  if(pct===1){ title='PERFEKT! Wow! 🎉'; mascot='🦊✨'; state._lastPerfect=true; }
+  else if(pct>=0.75){ title='Super gemacht! 🌟'; mascot='🦊😄'; }
+  else if(pct>=0.5){ title='Gute Arbeit! 👍'; mascot='🦊🙂'; }
+  else { title='Weiter üben! 💪'; mascot='🦊🤗'; }
+
+  const starsN = pct===1?3:pct>=0.75?2:pct>=0.5?1:0;
+  const old = state.modeStars[currentMode]||0;
+  state.modeStars[currentMode] = Math.max(old, starsN);
+
+  document.getElementById('resultMascot').textContent = mascot;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultStars').textContent = '⭐'.repeat(starsN)+'☆'.repeat(3-starsN);
+  document.getElementById('resCorrect').textContent = roundCorrect;
+  document.getElementById('resWrong').textContent = roundWrong;
+  document.getElementById('resCoins').textContent = '+'+roundCoins;
+  document.getElementById('resultEarned').textContent = `Du hast ${roundCoins} Münzen und ${roundCorrect*5} XP verdient!`;
+
+  if(starsN > old) showToast(`Neuer Rekord: ${starsN} ⭐ für ${MODES.find(m=>m.id===currentMode).name}!`);
+  if(pct===1) launchConfetti();
+
+  checkBadges();
+  saveState();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  LEVEL UP
+// ══════════════════════════════════════════════════════════════
+function checkLevelUp(){
+  let lv = 1;
+  for(let i=LEVELS.length-1;i>=0;i--){ if(state.xp >= LEVELS[i].xp){ lv=i+1; break; } }
+  if(lv > state.level){
+    state.level = lv;
+    state.stars = Math.max(state.stars, lv*5);
+    showToast(`🎉 Level Up! Du bist jetzt Level ${lv}: ${LEVELS[lv-1].name}!`);
+    launchConfetti();
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  MISSIONS
+// ══════════════════════════════════════════════════════════════
+function checkMissions(){
+  if(missionCorrectThisSession >= 5 && !state.missionsCompleted[0]){
+    state.missionsCompleted[0]=true; showToast('🎯 Mission erfüllt: 5 richtige Antworten! +10 🪙'); state.coins+=10;
+  }
+  if(modesPlayedThisSession.has('geo') && !state.missionsCompleted[1]){
+    state.missionsCompleted[1]=true; showToast('🎯 Mission erfüllt: Geometrie gespielt! +8 🪙'); state.coins+=8;
+  }
+  if(modesPlayedThisSession.size >= 3 && !state.missionsCompleted[2]){
+    state.missionsCompleted[2]=true; showToast('🎯 Mission erfüllt: 3 Modi gespielt! +12 🪙'); state.coins+=12;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  BADGES
+// ══════════════════════════════════════════════════════════════
+function checkBadges(){
+  BADGES_DEF.forEach(b=>{
+    if(!state.badges[b.id] && b.check(state)){
+      state.badges[b.id]=true;
+      showToast(`🏅 Abzeichen freigeschaltet: ${b.icon} ${b.name}!`);
+      state.stars += 5;
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  SHOP
+// ══════════════════════════════════════════════════════════════
+function renderShop(){
+  document.getElementById('shopCoinCount').textContent = state.coins;
+  const sg = document.getElementById('shopGrid');
+  sg.innerHTML = '';
+  SHOP_ITEMS.forEach(item=>{
+    const owned = state.shop[item.id];
+    const canBuy = state.coins >= item.cost && !owned;
+    sg.innerHTML += `
+      <div class="shop-item">
+        <div class="shop-icon">${item.icon}</div>
+        <div class="shop-name">${item.name}</div>
+        <div class="shop-desc">${item.desc}</div>
+        <button class="buy-btn${owned?' owned':''}" onclick="buyItem('${item.id}')" ${owned||!canBuy?'disabled':''}>
+          ${owned ? '✓ Gekauft' : `${item.cost} 🪙`}
+        </button>
+      </div>`;
+  });
+}
+
+function buyItem(id){
+  const item = SHOP_ITEMS.find(i=>i.id===id);
+  if(!item||state.shop[id]||state.coins<item.cost) return;
+  state.coins -= item.cost;
+  state.shop[id] = true;
+  saveState();
+  showToast(`🎉 ${item.icon} ${item.name} gekauft!`);
+  renderShop();
+  if(id==='confetti') launchConfetti();
+  document.getElementById('statCoins').textContent = state.coins;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  ANIMATIONS
+// ══════════════════════════════════════════════════════════════
+function flyCoins(n){
+  for(let i=0;i<Math.min(n,3);i++){
+    const el = document.createElement('div');
+    el.className = 'coin-fly';
+    el.textContent = '🪙';
+    el.style.cssText = `left:${30+rnd(0,40)}%;top:60%;animation-delay:${i*0.12}s`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 1200);
+  }
+}
+
+function launchConfetti(){
+  const colors = ['#FF6B35','#FFD23F','#06D6A0','#3A86FF','#9B5DE5','#F15BB5'];
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.cssText = `left:${rnd(10,90)}%;background:${pick(colors)};width:${rnd(6,14)}px;height:${rnd(6,14)}px;animation-duration:${0.8+Math.random()*1.2}s;animation-delay:${Math.random()*0.4}s`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 2500);
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  SPICKZETTEL
+// ══════════════════════════════════════════════════════════════
+function openSpick(){ document.getElementById('spickModal').classList.remove('hidden'); }
+function closeSpick(){ document.getElementById('spickModal').classList.add('hidden'); }
+
+// ══════════════════════════════════════════════════════════════
+//  RESET
+// ══════════════════════════════════════════════════════════════
+function resetProgress(){
+  if(!confirm('Sicher? Dein gesamter Fortschritt wird gelöscht!')) return;
+  state = { stars:0,coins:0,xp:0,level:1,streak:0,correctToday:0,totalDone:0,
+    missionsCompleted:[false,false,false],badges:{},shop:{},modeStars:{},lastPlayDate:null };
+  missionCorrectThisSession=0; modesPlayedThisSession=new Set(); consecutiveCorrect=0;
+  saveState(); renderHome();
+  showToast('Fortschritt zurückgesetzt. Viel Spaß von vorn!');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════════
+loadState();
+showScreen('homeScreen');
+renderHome();
+
+// Daily reset logic
+const today = new Date().toDateString();
+if(state.lastPlayDate !== today){
+  state.correctToday = 0;
+  state.missionsCompleted = [false,false,false];
+  state.lastPlayDate = today;
+  saveState();
+}
+</script>
+</body>
+</html>
